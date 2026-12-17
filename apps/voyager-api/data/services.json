@@ -5,7 +5,7 @@
     "host": "voyager-host",
     "kind": "ssh",
     "port": 22,
-    "managedBy": null,
+    "managedBy": "ssh.service",
     "healthUrl": null,
     "docs": "proxmox/implementation_Troubleshooting/Tailscale Remote Access"
   },
@@ -15,7 +15,7 @@
     "host": "voyager-host",
     "kind": "web-ui",
     "port": 8006,
-    "managedBy": null,
+    "managedBy": "pveproxy.service",
     "healthUrl": null,
     "docs": "proxmox/implementation_Troubleshooting/Tailscale Remote Access"
   },
@@ -35,7 +35,7 @@
     "host": "rocky-vm",
     "kind": "ssh",
     "port": 22,
-    "managedBy": null,
+    "managedBy": "sshd.service",
     "healthUrl": null,
     "docs": "proxmox/implementation_Troubleshooting/node-api-service-checkpoint.md"
   },
