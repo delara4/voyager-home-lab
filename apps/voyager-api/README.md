@@ -8,8 +8,32 @@ A small Express API deployed on Rocky Linux and managed by systemd.
 - Listens on 127.0.0.1:3000.
 - GET / returns a welcome message.
 - GET /health returns HTTP 200 with {"status":"ok"}.
+- GET /services returns {"services": [...]} from the lab's service inventory.
+- GET /services/:id returns one service, or HTTP 404 with {"error":"service not found","id":"..."}.
 
 The health check confirms HTTP availability. It does not inspect the JSON body or check a database.
+
+> **Status:** The service inventory routes pass their module tests (`npm test`). They are not yet verified on Rocky.
+
+## Service inventory
+
+`data/services.json` lists the lab's declared services: what should exist, where, and how it is managed. It records configuration, not live state. A service's presence in the file does not mean it is currently running.
+
+| Field | Meaning |
+|---|---|
+| id | Lowercase slug, unique, used in `/services/:id` |
+| name, host, kind | Human-readable name, host label, and service category |
+| port | TCP port, or null when not applicable |
+| managedBy | systemd unit, or null when not recorded |
+| healthUrl | URL a checker could request, or null |
+| docs | Repository path to the document that records this service |
+
+Every field must be present. null is written explicitly. The API validates the file at startup and exits with an error naming the bad record if the file is invalid. Run the tests after editing it.
+
+```bash
+cd ~/repos/voyager-home-lab/apps/voyager-api
+npm test
+```
 
 ## Deployment
 
@@ -20,6 +44,8 @@ Copy the application into its deployment directory and install the locked depend
 ```bash
 mkdir -p ~/projects/voyager-api
 cp ~/repos/voyager-home-lab/apps/voyager-api/server.js ~/projects/voyager-api/
+cp ~/repos/voyager-home-lab/apps/voyager-api/inventory.js ~/projects/voyager-api/
+cp -r ~/repos/voyager-home-lab/apps/voyager-api/data ~/projects/voyager-api/
 cp ~/repos/voyager-home-lab/apps/voyager-api/package*.json ~/projects/voyager-api/
 cd ~/projects/voyager-api
 npm ci

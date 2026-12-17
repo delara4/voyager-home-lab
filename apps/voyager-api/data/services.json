@@ -1,0 +1,52 @@
+[
+  {
+    "id": "voyager-ssh",
+    "name": "Proxmox host SSH",
+    "host": "voyager-host",
+    "kind": "ssh",
+    "port": 22,
+    "managedBy": null,
+    "healthUrl": null,
+    "docs": "proxmox/implementation_Troubleshooting/Tailscale Remote Access"
+  },
+  {
+    "id": "voyager-web-ui",
+    "name": "Proxmox web interface",
+    "host": "voyager-host",
+    "kind": "web-ui",
+    "port": 8006,
+    "managedBy": null,
+    "healthUrl": null,
+    "docs": "proxmox/implementation_Troubleshooting/Tailscale Remote Access"
+  },
+  {
+    "id": "voyager-tailscale",
+    "name": "Tailscale node on the Proxmox host",
+    "host": "voyager-host",
+    "kind": "vpn-agent",
+    "port": null,
+    "managedBy": "tailscaled.service",
+    "healthUrl": null,
+    "docs": "proxmox/implementation_Troubleshooting/Tailscale Remote Access"
+  },
+  {
+    "id": "rocky-ssh",
+    "name": "Rocky VM SSH",
+    "host": "rocky-vm",
+    "kind": "ssh",
+    "port": 22,
+    "managedBy": null,
+    "healthUrl": null,
+    "docs": "proxmox/implementation_Troubleshooting/node-api-service-checkpoint.md"
+  },
+  {
+    "id": "voyager-api",
+    "name": "Voyager API",
+    "host": "rocky-vm",
+    "kind": "http-api",
+    "port": 3000,
+    "managedBy": "voyager-api.service",
+    "healthUrl": "http://127.0.0.1:3000/health",
+    "docs": "apps/voyager-api/README.md"
+  }
+]
