@@ -68,6 +68,15 @@ Application hosting milestone completed November 26, 2026.
 
 [Application hosting checkpoint](proxmox/implementation_Troubleshooting/node-api-service-checkpoint.md) · [Deployment instructions](apps/voyager-api/README.md)
 
+### Phase 5 — Service Inventory
+- Added a read-only service inventory to the API: `GET /services` and `GET /services/:id`, backed by a validated JSON file.
+- Kept the inventory logic separate from Express and covered it with 14 automated tests (`npm test`).
+- Verified the routes, JSON 404 handling, and startup logging on Rocky.
+- Tested a missing-module failure and confirmed that systemd's restart loop never reaches its start limit with a 3-second delay.
+- Recorded the systemd unit names for SSH and the Proxmox web interface on each host.
+
+[Service inventory checkpoint](proxmox/implementation_Troubleshooting/service-inventory-checkpoint.md)
+
 ## Technical Skills Practiced
 
 - Linux systems administration
@@ -97,7 +106,8 @@ Application hosting milestone completed November 26, 2026.
 Application hosting and its checkpoint closeout are complete. Verified results include HTTP health checks, crash recovery, boot startup, SSH forwarding, a clean-copy application rebuild on the existing Rocky environment, matching service configuration, and successful checkpoint snapshot creation.
 
 **Next Milestone — Application Data**
-- Add a useful API feature, then introduce PostgreSQL persistence.
+- Replace the inventory's JSON file with PostgreSQL,
+ keeping the same API routes and responses.
 
 **Future Milestones**
 - Podman containerization.
@@ -112,6 +122,6 @@ Application hosting and its checkpoint closeout are complete. Verified results i
 
 **Active Development — November 2026**
 
-Current focus: application hosting, service recovery, deployment documentation, and preparation for persistence and containerization.
+Current focus: PostgreSQL persistence for the service inventory, then containerization.
 
 

@@ -13,7 +13,7 @@ A small Express API deployed on Rocky Linux and managed by systemd.
 
 The health check confirms HTTP availability. It does not inspect the JSON body or check a database.
 
-> **Status:** The service inventory routes pass their module tests (`npm test`). They are not yet verified on Rocky.
+> **Status:** Verified on Rocky in December 2026: /services, /services/:id, JSON 404 for unknown ids, and reloading the inventory after a restart.
 
 ## Service inventory
 
